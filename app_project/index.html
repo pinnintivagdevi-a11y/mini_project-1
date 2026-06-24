@@ -1,13 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MERN Application Login</title>
-    </head>
-  <body>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; text-align: center;">
+
     <div id="root"></div>
 
-    <h1>hello</h1>
-  </body>
+    <script>
+        const el = React.createElement;
+        const { useState } = React;
+
+        function App() {
+            const [username, setUsername] = useState("");
+            const [password, setPassword] = useState("");
+
+            return el("div", { style: { marginTop: "60px" } },
+                el("h1", null, "MERN Application Login Interface"),
+                el("div", { 
+                    style: {
+                        border: "1px solid #ccc",
+                        padding: "30px",
+                        display: "inline-block",
+                        borderRadius: "8px",
+                        backgroundColor: "#fff",
+                        boxShadow: "0 4px 6px rgba(0,0,0,0.1)"
+                    }
+                },
+                    el("label", { style: { display: "block", marginBottom: "8px", fontWeight: "bold" } }, "Username:"),
+                    el("input", {
+                        type: "text",
+                        placeholder: "Enter Username",
+                        value: username,
+                        onChange: (e) => setUsername(e.target.value),
+                        style: { padding: "8px", width: "200px", marginBottom: "15px" }
+                    }),
+                    el("label", { style: { display: "block", marginBottom: "8px", fontWeight: "bold" } }, "Password:"),
+                    el("input", {
+                        type: "password",
+                        placeholder: "Enter Password",
+                        value: password,
+                        onChange: (e) => setPassword(e.target.value),
+                        style: { padding: "8px", width: "200px", marginBottom: "20px" }
+                    }),
+                    el("br"),
+                    el("button", {
+                        onClick: () => alert("Logging in with: " + username),
+                        style: { padding: "8px 20px", cursor: "pointer", backgroundColor: "#007bff", color: "#fff", border: "none", borderRadius: "4px" }
+                    }, "Login")
+                )
+            );
+        }
+
+        // Render the finalized UI component layout directly to the root DOM container
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(el(App));
+    </script>
+
+</body>
 </html>
